@@ -2,7 +2,7 @@
 
 A tiny native iOS app that ships through the same pipelines as [the Flutter one](https://github.com/clintmod/mobile-demo-flutter). They're in [mobile-workflows](https://github.com/clintmod/mobile-workflows).
 
-Only the pull request check is different for a native app. The release is the same workflow: one build number, sign, prove where it came from, scan, approve, upload.
+Each platform has its own check and release workflow, and every release has the same steps: one build number, sign, prove where it came from, scan, approve, upload.
 
 | File | When it runs |
 |---|---|
