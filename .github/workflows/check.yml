@@ -14,4 +14,4 @@ concurrency:
 
 jobs:
   ios:
-    uses: clintmod/mobile-workflows/.github/workflows/ios-check.yml@805cad5453cb3a32f451eb3e4a5314a825ac0e80 # testing
+    uses: clintmod/mobile-workflows/.github/workflows/ios-check.yml@2cf8cea1a7a5fb0c51fba7ca2f94dadef3b8f414 # v3.0.0
