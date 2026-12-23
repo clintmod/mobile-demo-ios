@@ -23,12 +23,14 @@ jobs:
       attestations: write
     with:
       android: false
-      upload-ios: false # this app has no TestFlight listing, so stop after the scan
-    # These live in the "signing" environment, not in the repo's secrets.
+    # These live in the "signing" and "beta" environments, not in the repo's secrets.
     secrets:
       MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
       MATCH_GIT_PRIVATE_KEY: ${{ secrets.MATCH_GIT_PRIVATE_KEY }}
       HIDE_FROM_LOGS: ${{ secrets.HIDE_FROM_LOGS }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
 
   # This repo is public, so anyone can download the files from a run. Apple puts the account
   # owner's name in a signed app. It deletes them after a failure too, so to retry one, use
