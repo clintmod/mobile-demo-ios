@@ -25,4 +25,4 @@ mise can't install Xcode. The version CI uses is in [.xcode-version](.xcode-vers
 
 `mise run release v1.0.0` tags `main`, and the tag starts the release. The tag is the version, so there's no file to raise first.
 
-**It stops after the scan.** This app has no TestFlight listing, so nothing is uploaded. The Flutter app shows the rest of the way, to TestFlight.
+After the scan it waits for someone to approve the `beta` environment, then sends that same file to TestFlight.
