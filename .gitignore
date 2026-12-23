@@ -1,0 +1,16 @@
+.DS_Store
+/build/
+/vendor/bundle/
+/.bundle/
+/fastlane/README.md
+/fastlane/report.xml
+/fastlane/test_output/
+
+# Signing files and logins. These belong in the "signing" environment
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+
+xcuserdata/
+DerivedData/

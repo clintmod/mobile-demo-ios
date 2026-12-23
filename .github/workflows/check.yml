@@ -1,0 +1,17 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true # a newer push makes the old run pointless
+
+jobs:
+  ios:
+    uses: clintmod/mobile-workflows/.github/workflows/ios-check.yml@805cad5453cb3a32f451eb3e4a5314a825ac0e80 # testing

@@ -1,0 +1,4 @@
+# The lanes are shared by every app: https://github.com/clintmod/mobile-workflows/blob/main/fastlane/Fastfile
+# To change one for this app only, use override_lane below.
+require "mobile_lanes"
+import MobileLanes::FASTFILE

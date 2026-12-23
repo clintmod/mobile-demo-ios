@@ -1,0 +1,51 @@
+# Starts when someone runs `mise run release v1.0.0`, which tags main. The tag is the version.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false # never stop an upload halfway
+  queue: max # or a third release would cancel the second while it waits
+
+jobs:
+  ios:
+    uses: clintmod/mobile-workflows/.github/workflows/release.yml@805cad5453cb3a32f451eb3e4a5314a825ac0e80 # testing
+    # A template can lower permissions but not raise them, so grant them here.
+    permissions:
+      contents: write # writes down which build shipped, in a GitHub Release
+      id-token: write
+      attestations: write
+    with:
+      android: false
+      upload-ios: false # this app has no TestFlight listing, so stop after the scan
+    # These live in the "signing" environment, not in the repo's secrets.
+    secrets:
+      MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+      MATCH_GIT_PRIVATE_KEY: ${{ secrets.MATCH_GIT_PRIVATE_KEY }}
+      HIDE_FROM_LOGS: ${{ secrets.HIDE_FROM_LOGS }}
+
+  # This repo is public, so anyone can download the files from a run. Apple puts the account
+  # owner's name in a signed app. It deletes them after a failure too, so to retry one, use
+  # "Re-run all jobs", which builds again.
+  delete-ios-files:
+    if: always()
+    needs: ios
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - shell: bash # without this, a failed list would look like nothing to delete
+        run: |
+          for name in ios mobsf-ios; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$name" --jq '.artifacts[].id' |
+              while read -r id; do gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}

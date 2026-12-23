@@ -1,0 +1,25 @@
+# Tools and tasks for a laptop. `mise install` gets the tools, `mise tasks` lists the tasks.
+
+[tools]
+ruby = "3.4.13" # CI reads this line too
+
+[tasks.setup]
+description = "Install the gems"
+run = "bundle install"
+
+[tasks.check]
+description = "Run what a pull request runs, minus the security scans"
+run = [
+  "git ls-files -z '*.swift' | xargs -0 xcrun swift-format lint --strict",
+  "bundle exec fastlane ios test",
+]
+
+[tasks.format]
+description = "Format the Swift files"
+run = "git ls-files -z '*.swift' | xargs -0 xcrun swift-format --in-place"
+
+[tasks.release]
+description = "Release a version, by tagging main. Usage: mise run release v1.0.0"
+usage = 'arg "<version>" help="Like v1.0.0"'
+confirm = "Tag main and start a release?"
+run = 'scripts/release.sh "$usage_version"'
