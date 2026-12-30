@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/clintmod/mobile-workflows
-  revision: a05592b38391892a48a73083e3998f90031f2db0
+  revision: e112e790db58f39c5706fd3db144ec14f681b8ea
   branch: main
   specs:
     mobile_lanes (1.0.0)
