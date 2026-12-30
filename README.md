@@ -8,6 +8,7 @@ Each platform has its own check and release workflow, and every release has the 
 |---|---|
 | [check.yml](.github/workflows/check.yml) | Every pull request, and again on `main` after the merge |
 | [release.yml](.github/workflows/release.yml) | When someone tags `main` with a version, like `v1.0.0` |
+| [test-pipelines.yml](.github/workflows/test-pipelines.yml) | Before a change to the shared pipelines merges. `mise run test-release` in that repo starts it |
 
 What this app keeps for itself: `Appfile` and `Matchfile`, its ID and where its certificates live. Its [Fastfile](fastlane/Fastfile) is two lines.
 

@@ -1,0 +1,51 @@
+# Builds, signs and scans this app and sends it to TestFlight,
+# with a version of the shared pipelines that isn't merged yet. `mise run test-release` in
+# mobile-workflows moves the candidate branch to that version and starts this. A real release still
+# needs a version tag, and an approval.
+name: Test the pipelines
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-pipelines
+  cancel-in-progress: false # never stop an upload halfway
+
+jobs:
+  ios:
+    uses: clintmod/mobile-workflows/.github/workflows/ios-release.yml@candidate
+    permissions:
+      contents: write # the workflow asks for it, but only a tag gets a GitHub Release
+      id-token: write
+      attestations: write
+    with:
+      test-release: true
+    # These live in the "pipeline-test" environment, which nobody has to approve.
+    secrets:
+      MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+      MATCH_GIT_PRIVATE_KEY: ${{ secrets.MATCH_GIT_PRIVATE_KEY }}
+      HIDE_FROM_LOGS: ${{ secrets.HIDE_FROM_LOGS }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+
+  # The same as in release.yml, and for the same reason.
+  delete-ios-files:
+    if: always()
+    needs: ios
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - shell: bash
+        run: |
+          for name in ios mobsf-ios; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$name" --jq '.artifacts[].id' |
+              while read -r id; do gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
