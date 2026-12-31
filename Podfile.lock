@@ -1,0 +1,16 @@
+PODS:
+  - SFSafeSymbols (7.0.0)
+
+DEPENDENCIES:
+  - SFSafeSymbols (~> 7.0)
+
+SPEC REPOS:
+  trunk:
+    - SFSafeSymbols
+
+SPEC CHECKSUMS:
+  SFSafeSymbols: 681881c7ea2696bac6dfe4c5169efaf362f85fe6
+
+PODFILE CHECKSUM: 79169f64fd13b2688a0f32460d0f25b3c3ec6da5
+
+COCOAPODS: 1.17.0

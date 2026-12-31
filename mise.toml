@@ -4,8 +4,8 @@
 ruby = "3.4.13" # CI reads this line too
 
 [tasks.setup]
-description = "Install the gems"
-run = "bundle install"
+description = "Install the gems and the pods"
+run = ["bundle install", "bundle exec pod install --deployment"]
 
 [tasks.check]
 description = "Run what a pull request runs, minus the security scans"
