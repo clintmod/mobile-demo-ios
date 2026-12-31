@@ -22,6 +22,17 @@ mise run check
 
 mise can't install Xcode. The version CI uses is in [.xcode-version](.xcode-version). On a laptop you can also just open `App.xcodeproj`.
 
+## Tests
+
+They run inside the app on a simulator, which is the same `fastlane ios test` step on a laptop and in CI.
+
+- [BuildInfoTests](AppTests/BuildInfoTests.swift) covers how the version, build number and commit are read, including when they're missing or wrong.
+- [ScreenTests](AppTests/ScreenTests.swift) puts the real screen up and checks the text on it.
+
+## Dependencies
+
+[DeviceKit](https://github.com/devicekit/DeviceKit) turns a model code like `iPhone18,3` into the name people know. iOS has no way to ask for that. It's a Swift package, so Xcode downloads it, at the version in `Package.resolved`. Dependabot updates it, which matters because every new iPhone needs a new version.
+
 ## Releasing
 
 `mise run release v1.0.0` tags `main`, and the tag starts the release. The tag is the version, so there's no file to raise first.
