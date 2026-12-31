@@ -6,3 +6,6 @@ updates:
   - package-ecosystem: bundler
     directory: /
     schedule: { interval: weekly }
+  - package-ecosystem: swift # reads Package.resolved in the Xcode project
+    directory: /
+    schedule: { interval: weekly }
