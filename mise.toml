@@ -9,10 +9,7 @@ run = ["bundle install", "bundle exec pod install --deployment"]
 
 [tasks.check]
 description = "Run what a pull request runs, minus the security scans"
-run = [
-  "git ls-files -z '*.swift' | xargs -0 xcrun swift-format lint --strict",
-  "bundle exec fastlane ios test",
-]
+run = ["bundle exec fastlane ios lint", "bundle exec fastlane ios test"]
 
 [tasks.format]
 description = "Format the Swift files"
