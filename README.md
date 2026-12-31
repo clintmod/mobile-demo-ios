@@ -20,7 +20,7 @@ mise run setup
 mise run check
 ```
 
-mise can't install Xcode. The version CI uses is in [.xcode-version](.xcode-version). On a laptop you can also just open `App.xcodeproj`.
+mise can't install Xcode. The version CI uses is in [.xcode-version](.xcode-version). On a laptop you can also open `App.xcworkspace`. The project alone doesn't build, because the pod isn't in it.
 
 ## Tests
 
@@ -32,6 +32,10 @@ They run inside the app on a simulator, which is the same `fastlane ios test` st
 ## Dependencies
 
 [DeviceKit](https://github.com/devicekit/DeviceKit) turns a model code like `iPhone18,3` into the name people know. iOS has no way to ask for that. It's a Swift package, so Xcode downloads it, at the version in `Package.resolved`. Dependabot updates it, which matters because every new iPhone needs a new version.
+
+[SFSafeSymbols](https://github.com/SFSafeSymbols/SFSafeSymbols) names Apple's icons in code, so a misspelled one doesn't compile. It's a CocoaPods pod, at the version in `Podfile.lock`. The app has both kinds because real apps do while they move to Swift packages.
+
+CocoaPods' central index has been [read-only since December 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/), so a pod keeps working but never gets another update there. That's why this one is a library that can stay as it is: the icons it names don't change.
 
 ## Releasing
 
